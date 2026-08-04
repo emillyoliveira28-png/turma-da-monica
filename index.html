@@ -1,332 +1,223 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Floresta Encantada</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Floresta Encantada 🌳</title>
 
 <style>
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Trebuchet MS", sans-serif;
+box-sizing:border-box;
+font-family:Arial;
 }
-
 
 body{
-
-    height:100vh;
-    overflow:hidden;
-    background:
-    linear-gradient(#7dd3fc,#14532d);
-
-    color:white;
-
+margin:0;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(#7dd3fc,#166534);
+color:white;
 }
-
-
-/* CÉU */
 
 #floresta{
-
-    position:absolute;
-    width:100%;
-    height:100%;
-
-    background:
-    radial-gradient(circle at top,#bae6fd,transparent 40%),
-    linear-gradient(#60a5fa,#166534);
-
+height:100%;
+position:relative;
 }
-
 
 /* árvores */
 
 .arvore{
-
-    position:absolute;
-    bottom:0;
-
-    width:120px;
-    height:260px;
-
-    background:#4b2e18;
-
+position:absolute;
+bottom:0;
+width:100px;
+height:220px;
+background:#4b2e18;
 }
-
 
 .arvore:before{
-
-    content:"";
-
-    position:absolute;
-
-    width:230px;
-    height:230px;
-
-    border-radius:50%;
-
-    background:#15803d;
-
-    top:-130px;
-    left:-55px;
-
-    box-shadow:
-    60px -20px #16a34a,
-    -40px -10px #22c55e;
-
+content:"";
+position:absolute;
+width:230px;
+height:180px;
+background:#15803d;
+border-radius:50%;
+top:-100px;
+left:-60px;
 }
 
-
-
 .a1{left:5%}
-.a2{left:40%; transform:scale(1.3)}
-.a3{right:5%}
+.a2{right:5%}
 
 
+/* telas */
 
-/* MENU */
-
-#inicio{
-
-    position:absolute;
-
-    z-index:5;
-
-    width:100%;
-    height:100%;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    flex-direction:column;
-
-    background:#052e168c;
-
+.tela{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+background:#052e16cc;
+z-index:10;
 }
 
 
 .caixa{
-
-    background:#14532dcc;
-
-    padding:30px;
-
-    border-radius:25px;
-
-    text-align:center;
-
-    box-shadow:
-    0 0 30px #22c55e;
-
+background:#14532d;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px #22c55e;
 }
-
-
-h1{
-
-    font-size:45px;
-
-    margin-bottom:20px;
-
-}
-
-
-
-input{
-
-    padding:12px;
-
-    border-radius:20px;
-
-    border:none;
-
-    margin:10px;
-
-}
-
 
 
 button{
-
-    padding:12px 25px;
-
-    border:none;
-
-    border-radius:20px;
-
-    cursor:pointer;
-
-    background:#facc15;
-
-    font-weight:bold;
-
+padding:12px 20px;
+border:0;
+border-radius:20px;
+cursor:pointer;
+background:#facc15;
+font-weight:bold;
 }
 
 
-/* JOGO */
+input{
+padding:12px;
+border-radius:20px;
+border:0;
+}
 
+
+/* jogo */
 
 #jogo{
-
-    display:none;
-
-    position:absolute;
-
-    z-index:4;
-
-    width:100%;
-
-    height:100%;
-
+display:none;
+position:absolute;
+inset:0;
 }
 
 
-
-#painel{
-
-    position:absolute;
-
-    top:20px;
-
-    left:20px;
-
-    background:#052e16dd;
-
-    padding:20px;
-
-    border-radius:20px;
-
+#placar{
+position:absolute;
+top:20px;
+left:20px;
+background:#052e16dd;
+padding:15px;
+border-radius:20px;
 }
 
 
+.local{
+position:absolute;
+font-size:50px;
+cursor:pointer;
+transition:.3s;
+text-align:center;
+}
 
-/* quiz */
+.local:hover{
+transform:scale(1.2);
+}
 
-#quiz{
+.local span{
+display:block;
+font-size:18px;
+background:#052e16;
+border-radius:15px;
+padding:5px;
+}
 
-    position:absolute;
 
-    top:50%;
-    left:50%;
+#cogumelo{
+left:15%;
+bottom:25%;
+}
 
-    transform:translate(-50%,-50%);
 
-    background:#14532eee;
+#coruja{
+right:20%;
+top:25%;
+}
 
-    padding:30px;
 
-    border-radius:25px;
+#borboleta{
+left:45%;
+bottom:30%;
+}
 
-    text-align:center;
+
+#cristal{
+right:35%;
+bottom:20%;
+}
+
+
+#janela{
+
+display:none;
+
+position:absolute;
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+background:#14532d;
+
+padding:25px;
+
+border-radius:25px;
+
+width:350px;
+
+text-align:center;
+
+z-index:20;
 
 }
 
 
 .opcao{
-
-    display:block;
-
-    margin:10px;
-
-    width:200px;
-
+display:block;
+width:100%;
+margin:8px;
 }
 
 
-
-/* cristais */
-
-.cristal{
-
-    position:absolute;
-
-    font-size:40px;
-
-    cursor:pointer;
-
-    animation:brilho 1s infinite alternate;
-
-}
-
-
-@keyframes brilho{
-
-from{
-
-filter:drop-shadow(0 0 5px cyan);
-
-}
-
-to{
-
-filter:drop-shadow(0 0 25px white);
-
-}
-
-}
-
-
-/* borboletas */
-
-.borboleta{
-
-    position:absolute;
-
-    font-size:40px;
-
-    cursor:pointer;
-
-    animation:voar 6s infinite alternate;
-
-}
-
-
-@keyframes voar{
-
-from{
-
-transform:translateY(0);
-
-}
-
-to{
-
-transform:translateY(-150px) translateX(100px);
-
-}
-
-}
-
-
-/* mensagem */
-
-#msg{
+.brilho{
 
 position:absolute;
 
-bottom:30px;
-
-width:100%;
-
-text-align:center;
-
 font-size:25px;
 
-text-shadow:0 0 10px black;
+animation:subir 5s infinite;
+
+}
+
+
+@keyframes subir{
+
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+to{
+transform:translateY(-100px);
+opacity:0;
+}
 
 }
 
 
 </style>
-
 </head>
-
 
 <body>
 
@@ -336,39 +227,27 @@ text-shadow:0 0 10px black;
 
 <div class="arvore a1"></div>
 <div class="arvore a2"></div>
-<div class="arvore a3"></div>
 
 
-</div>
-
-
-<div id="inicio">
-
+<div id="inicio" class="tela">
 
 <div class="caixa">
 
-
-<h1>🌳 Floresta Encantada ✨</h1>
-
+<h1>🌳 Floresta Encantada</h1>
 
 <p>
-Entre na floresta e torne-se um guardião mágico!
+Você foi escolhido como Guardião da Floresta!
 </p>
 
+<input id="nome" placeholder="Seu nome">
 
-<input id="nome" placeholder="Nome do aventureiro">
-
-
-<br>
-
+<br><br>
 
 <button onclick="entrar()">
-Entrar na floresta
+Começar aventura ✨
 </button>
 
-
 </div>
-
 
 </div>
 
@@ -377,41 +256,325 @@ Entrar na floresta
 <div id="jogo">
 
 
-<div id="painel">
+<div id="placar">
 
-🧙 Guardião:
-<span id="player"></span>
+🧙 <span id="guardiao"></span>
 
 <br>
 
-💎 Cristais:
-<span id="pontos">0</span>
+⭐ Magia: <span id="pontos">0</span>
 
+<br>
 
-</div>
-
-
-<div id="quiz">
-
-
-<h2 id="pergunta"></h2>
-
-
-<div id="respostas"></div>
-
-
-</div>
-
-
-<div id="msg"></div>
-
+💎 Cristais: <span id="cristais">0</span>
 
 </div>
 
 
 
-<audio id="musica" loop>
+<div class="local" id="cogumelo" onclick="quiz()">
+🍄
+<span>Cogumelo sábio</span>
+</div>
 
-<source src="floresta.mp3">
 
-</audio>
+<div class="local" id="coruja" onclick="enigma()">
+🦉
+<span>Coruja misteriosa</span>
+</div>
+
+
+<div class="local" id="borboleta" onclick="borboletas()">
+🦋
+<span>Jardim mágico</span>
+</div>
+
+
+<div class="local" id="cristal" onclick="pegarCristal()">
+💎
+<span>Caverna</span>
+</div>
+
+
+</div>
+
+
+
+<div id="janela">
+
+<h2 id="titulo"></h2>
+
+<p id="texto"></p>
+
+<div id="botoes"></div>
+
+<br>
+
+<button onclick="fechar()">
+Voltar 🌳
+</button>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let pontos=0;
+let cristais=0;
+let nome="";
+
+
+/* vagalumes */
+
+for(let i=0;i<40;i++){
+
+let b=document.createElement("div");
+
+b.className="brilho";
+
+b.innerHTML="✨";
+
+b.style.left=Math.random()*100+"%";
+
+b.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(b);
+
+}
+
+
+
+function entrar(){
+
+nome=document.getElementById("nome").value;
+
+if(nome=="")
+nome="Guardião";
+
+
+document.getElementById("guardiao").innerHTML=nome;
+
+document.getElementById("inicio").style.display="none";
+
+document.getElementById("jogo").style.display="block";
+
+}
+
+
+
+function abrir(t,p){
+
+document.getElementById("janela").style.display="block";
+
+document.getElementById("titulo").innerHTML=t;
+
+document.getElementById("texto").innerHTML=p;
+
+}
+
+
+function fechar(){
+
+document.getElementById("janela").style.display="none";
+
+}
+
+
+/* QUIZ */
+
+
+function quiz(){
+
+abrir(
+"🍄 Cogumelo sábio",
+
+"Qual elemento dá energia para as plantas?"
+
+);
+
+
+let b=document.getElementById("botoes");
+
+b.innerHTML="";
+
+
+["Sol ☀️","Pedra 🪨","Metal ⚙️"]
+.forEach(x=>{
+
+let bot=document.createElement("button");
+
+bot.className="opcao";
+
+bot.innerHTML=x;
+
+
+bot.onclick=function(){
+
+if(x=="Sol ☀️"){
+
+ganhar(10);
+
+}else{
+
+perder();
+
+}
+
+}
+
+b.appendChild(bot);
+
+});
+
+
+}
+
+
+
+/* ENIGMA */
+
+
+function enigma(){
+
+abrir(
+"🦉 Enigma da Coruja",
+
+"Tenho asas e brilho no escuro. Quem sou?"
+);
+
+
+let b=document.getElementById("botoes");
+
+b.innerHTML="";
+
+
+["Fada 🧚","Árvore 🌳","Pedra 💎"]
+.forEach(x=>{
+
+let bot=document.createElement("button");
+
+bot.className="opcao";
+
+bot.innerHTML=x;
+
+
+bot.onclick=function(){
+
+if(x=="Fada 🧚")
+ganhar(15);
+else
+perder();
+
+}
+
+
+b.appendChild(bot);
+
+
+});
+
+}
+
+
+
+/* borboletas */
+
+
+function borboletas(){
+
+abrir(
+"🦋 Jardim mágico",
+
+"Clique rápido! Você encontrou uma borboleta!"
+);
+
+
+let b=document.getElementById("botoes");
+
+b.innerHTML="";
+
+
+let bot=document.createElement("button");
+
+bot.innerHTML="🦋 Capturar";
+
+bot.onclick=function(){
+
+ganhar(20);
+
+}
+
+
+b.appendChild(bot);
+
+}
+
+
+
+/* cristais */
+
+
+function pegarCristal(){
+
+cristais++;
+
+ganhar(5);
+
+document.getElementById("cristais").innerHTML=cristais;
+
+}
+
+
+/* pontos */
+
+
+function ganhar(valor){
+
+pontos+=valor;
+
+document.getElementById("pontos").innerHTML=pontos;
+
+
+alert("✨ Você ganhou "+valor+" pontos!");
+
+fechar();
+
+verificar();
+
+}
+
+
+
+function perder(){
+
+alert("🌑 A magia falhou... tente novamente!");
+
+fechar();
+
+}
+
+
+
+function verificar(){
+
+if(pontos>=50){
+
+alert(
+"🏆 Parabéns "+nome+"!\nVocê virou o Guardião Supremo da Floresta Encantada!"
+);
+
+}
+
+}
+
+
+</script>
+
+
+</body>
+</html>
