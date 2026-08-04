@@ -1,316 +1,417 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Floresta Encantada ✨</title>
+<title>Floresta Encantada</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
+    font-family:"Trebuchet MS", sans-serif;
 }
+
 
 body{
-    overflow:hidden;
+
     height:100vh;
-    font-family:Georgia,serif;
-    background:linear-gradient(#7ed6ff,#14532d);
+    overflow:hidden;
+    background:
+    linear-gradient(#7dd3fc,#14532d);
+
+    color:white;
+
 }
 
-/* céu */
-.sky{
+
+/* CÉU */
+
+#floresta{
+
     position:absolute;
     width:100%;
     height:100%;
+
     background:
-    radial-gradient(circle at 50% 20%,#fff8 0 5%,transparent 20%),
-    linear-gradient(#87ceeb,#164e2a);
-    transition:2s;
+    radial-gradient(circle at top,#bae6fd,transparent 40%),
+    linear-gradient(#60a5fa,#166534);
+
 }
 
-.night{
-    background:
-    radial-gradient(circle,#fff 1px,transparent 2px),
-    linear-gradient(#020617,#052e16);
-}
-
-/* lua */
-.moon{
-    position:absolute;
-    top:50px;
-    right:80px;
-    width:90px;
-    height:90px;
-    background:#fff3b0;
-    border-radius:50%;
-    box-shadow:0 0 40px #fff;
-}
-
-/* floresta */
-.forest{
-    position:absolute;
-    bottom:0;
-    width:100%;
-    height:45%;
-    background:
-    linear-gradient(transparent,#052e16),
-    repeating-linear-gradient(
-    90deg,
-    #14532d 0 80px,
-    #166534 80px 160px
-    );
-}
 
 /* árvores */
-.tree{
+
+.arvore{
+
     position:absolute;
-    bottom:25%;
-    width:40px;
-    height:180px;
+    bottom:0;
+
+    width:120px;
+    height:260px;
+
     background:#4b2e18;
+
 }
 
-.tree:before{
+
+.arvore:before{
+
     content:"";
+
     position:absolute;
-    width:180px;
-    height:180px;
+
+    width:230px;
+    height:230px;
+
+    border-radius:50%;
+
     background:#15803d;
-    border-radius:50%;
-    left:-70px;
-    top:-90px;
+
+    top:-130px;
+    left:-55px;
+
     box-shadow:
-    60px -30px #16a34a,
-    -40px -20px #22c55e;
+    60px -20px #16a34a,
+    -40px -10px #22c55e;
+
 }
 
-.t1{left:10%}
-.t2{left:40%;height:220px}
-.t3{right:15%}
 
-/* partículas */
-.magic{
+
+.a1{left:5%}
+.a2{left:40%; transform:scale(1.3)}
+.a3{right:5%}
+
+
+
+/* MENU */
+
+#inicio{
+
     position:absolute;
-    width:8px;
-    height:8px;
-    background:#fef08a;
-    border-radius:50%;
-    box-shadow:0 0 15px yellow;
-    animation:float 6s infinite;
-}
 
-@keyframes float{
-    0%{
-        transform:translateY(100vh);
-        opacity:0;
-    }
-    50%{
-        opacity:1;
-    }
-    100%{
-        transform:translateY(-20vh);
-        opacity:0;
-    }
-}
+    z-index:5;
 
-/* fada */
-.fairy{
-    position:absolute;
-    font-size:45px;
-    animation:fly 8s infinite alternate;
-}
+    width:100%;
+    height:100%;
 
-@keyframes fly{
-    from{
-        transform:translate(0,0);
-    }
-    to{
-        transform:translate(200px,-150px);
-    }
-}
+    display:flex;
 
-/* flores */
-.flower{
-    position:absolute;
-    bottom:20%;
-    font-size:35px;
-    cursor:pointer;
-    transition:.5s;
-}
+    align-items:center;
+    justify-content:center;
 
-.flower:hover{
-    transform:scale(1.5) rotate(20deg);
+    flex-direction:column;
+
+    background:#052e168c;
+
 }
 
 
-/* magia clique */
-.spark{
-    position:absolute;
-    font-size:25px;
-    animation:pop 1s forwards;
+.caixa{
+
+    background:#14532dcc;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 30px #22c55e;
+
 }
 
-@keyframes pop{
-    from{
-        transform:scale(1);
-        opacity:1;
-    }
-    to{
-        transform:scale(3);
-        opacity:0;
-    }
-}
-
-
-/* painel */
-.menu{
-    position:absolute;
-    top:20px;
-    left:20px;
-    z-index:10;
-}
-
-button{
-    padding:12px 20px;
-    border:none;
-    border-radius:20px;
-    background:#facc15;
-    cursor:pointer;
-    font-weight:bold;
-}
 
 h1{
-    position:absolute;
-    width:100%;
-    text-align:center;
-    top:30px;
-    color:white;
-    text-shadow:0 0 20px green;
+
+    font-size:45px;
+
+    margin-bottom:20px;
+
 }
 
+
+
+input{
+
+    padding:12px;
+
+    border-radius:20px;
+
+    border:none;
+
+    margin:10px;
+
+}
+
+
+
+button{
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    background:#facc15;
+
+    font-weight:bold;
+
+}
+
+
+/* JOGO */
+
+
+#jogo{
+
+    display:none;
+
+    position:absolute;
+
+    z-index:4;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+
+
+#painel{
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+    background:#052e16dd;
+
+    padding:20px;
+
+    border-radius:20px;
+
+}
+
+
+
+/* quiz */
+
+#quiz{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:#14532eee;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+}
+
+
+.opcao{
+
+    display:block;
+
+    margin:10px;
+
+    width:200px;
+
+}
+
+
+
+/* cristais */
+
+.cristal{
+
+    position:absolute;
+
+    font-size:40px;
+
+    cursor:pointer;
+
+    animation:brilho 1s infinite alternate;
+
+}
+
+
+@keyframes brilho{
+
+from{
+
+filter:drop-shadow(0 0 5px cyan);
+
+}
+
+to{
+
+filter:drop-shadow(0 0 25px white);
+
+}
+
+}
+
+
+/* borboletas */
+
+.borboleta{
+
+    position:absolute;
+
+    font-size:40px;
+
+    cursor:pointer;
+
+    animation:voar 6s infinite alternate;
+
+}
+
+
+@keyframes voar{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-150px) translateX(100px);
+
+}
+
+}
+
+
+/* mensagem */
+
+#msg{
+
+position:absolute;
+
+bottom:30px;
+
+width:100%;
+
+text-align:center;
+
+font-size:25px;
+
+text-shadow:0 0 10px black;
+
+}
+
+
 </style>
+
 </head>
 
 
 <body>
 
 
-<div class="sky" id="sky"></div>
+<div id="floresta">
 
-<div class="moon"></div>
 
-<h1>🌳 Floresta Encantada ✨</h1>
+<div class="arvore a1"></div>
+<div class="arvore a2"></div>
+<div class="arvore a3"></div>
 
-<div class="menu">
-<button onclick="night()">🌙 Dia/Noite</button>
-<button onclick="music()">🎵 Música</button>
+
 </div>
 
 
-<div class="forest"></div>
-
-<div class="tree t1"></div>
-<div class="tree t2"></div>
-<div class="tree t3"></div>
+<div id="inicio">
 
 
-<div class="fairy">🧚</div>
+<div class="caixa">
 
 
-<div class="flower" style="left:20%">🌸</div>
-<div class="flower" style="left:55%">🌺</div>
-<div class="flower" style="left:75%">🌷</div>
+<h1>🌳 Floresta Encantada ✨</h1>
+
+
+<p>
+Entre na floresta e torne-se um guardião mágico!
+</p>
+
+
+<input id="nome" placeholder="Nome do aventureiro">
+
+
+<br>
+
+
+<button onclick="entrar()">
+Entrar na floresta
+</button>
+
+
+</div>
+
+
+</div>
 
 
 
-<audio id="song" loop>
-<!-- coloque sua música aqui -->
+<div id="jogo">
+
+
+<div id="painel">
+
+🧙 Guardião:
+<span id="player"></span>
+
+<br>
+
+💎 Cristais:
+<span id="pontos">0</span>
+
+
+</div>
+
+
+<div id="quiz">
+
+
+<h2 id="pergunta"></h2>
+
+
+<div id="respostas"></div>
+
+
+</div>
+
+
+<div id="msg"></div>
+
+
+</div>
+
+
+
+<audio id="musica" loop>
+
 <source src="floresta.mp3">
+
 </audio>
-
-
-
-<script>
-
-let sky=document.getElementById("sky");
-let audio=document.getElementById("song");
-
-
-// partículas mágicas
-for(let i=0;i<80;i++){
-
-let p=document.createElement("div");
-
-p.className="magic";
-
-p.style.left=Math.random()*100+"%";
-p.style.animationDelay=Math.random()*5+"s";
-p.style.animationDuration=
-(3+Math.random()*6)+"s";
-
-document.body.appendChild(p);
-
-}
-
-
-// dia/noite
-function night(){
-
-sky.classList.toggle("night");
-
-}
-
-
-// música
-function music(){
-
-if(audio.paused)
-audio.play();
-
-else
-audio.pause();
-
-}
-
-
-
-// magia ao clicar
-document.addEventListener("click",function(e){
-
-let s=document.createElement("div");
-
-s.className="spark";
-s.innerHTML="✨";
-
-s.style.left=e.clientX+"px";
-s.style.top=e.clientY+"px";
-
-document.body.appendChild(s);
-
-setTimeout(()=>{
-s.remove()
-},1000);
-
-});
-
-
-// flores falam
-document.querySelectorAll(".flower")
-.forEach(f=>{
-
-f.onclick=function(){
-
-alert("🌸 Uma flor mágica brilhou!");
-
-}
-
-});
-
-
-</script>
-
-</body>
-</html>
